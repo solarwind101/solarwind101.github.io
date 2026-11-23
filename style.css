@@ -1,24 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=DM+Mono&display=swap');
-
 /* ── Themes ── */
 :root {
-  --bg: hsl(232, 15%, 21%);
-  --surface: hsl(232, 15%, 25%);
-  --text: hsl(0, 0%, 87%);
-  --text-secondary: hsl(0, 0%, 74%);
-  --muted: hsl(232, 8%, 55%);
-  --link: hsl(43, 96%, 58%);
-  --border: hsl(232, 12%, 30%);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --bg: hsl(232, 15%, 16%);
+  --surface: hsl(232, 15%, 21%);
+  --text: hsl(0, 0%, 93%);
+  --text-secondary: hsl(0, 0%, 84%);
+  --muted: hsl(232, 12%, 72%);
+  --faint: hsl(232, 8%, 58%);
+  --link: hsl(43, 95%, 64%);
+  --border: hsl(232, 12%, 32%);
   --max: 680px;
 }
 
 :root.light {
   --bg: hsl(0, 0%, 99%);
   --surface: hsl(0, 0%, 94%);
-  --text: hsl(232, 15%, 18%);
-  --text-secondary: hsl(232, 10%, 35%);
-  --muted: hsl(232, 8%, 55%);
-  --link: hsl(32, 80%, 40%);
+  --text: hsl(232, 15%, 15%);
+  --text-secondary: hsl(232, 12%, 25%);
+  --muted: hsl(232, 8%, 38%);
+  --faint: hsl(232, 6%, 46%);
+  --link: hsl(32, 85%, 32%);
   --border: hsl(232, 10%, 85%);
 }
 
@@ -35,7 +37,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Public Sans', system-ui, sans-serif;
+  font-family: var(--sans);
   font-size: 1.05rem;
   line-height: 1.75;
   padding: 3.5rem 1.5rem 5rem;
@@ -59,7 +61,7 @@ nav {
 }
 
 .nav-links a {
-  font-family: 'DM Mono', 'Courier New', monospace;
+  font-family: var(--mono);
   font-size: 0.85rem;
   color: var(--muted);
   text-decoration: none;
@@ -72,9 +74,9 @@ nav {
 }
 
 .nav-links span {
-  color: var(--border);
+  color: var(--faint);
   margin: 0 0.6rem;
-  font-family: monospace;
+  font-family: var(--mono);
 }
 
 .nav-right {
@@ -86,9 +88,9 @@ nav {
 }
 
 .site-notice {
-  font-family: 'DM Mono', 'Courier New', monospace;
+  font-family: var(--mono);
   font-size: 0.68rem;
-  color: var(--border);
+  color: var(--faint);
   text-align: right;
 }
 
@@ -96,7 +98,7 @@ nav {
   background: none;
   border: none;
   cursor: pointer;
-  font-family: 'DM Mono', 'Courier New', monospace;
+  font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--muted);
   padding: 0;
@@ -122,7 +124,7 @@ h2 {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin: 2.5rem 0 0.9rem;
-  font-family: 'DM Mono', 'Courier New', monospace;
+  font-family: var(--mono);
 }
 
 h3 {
@@ -135,7 +137,7 @@ h4 {
   font-size: 0.9rem;
   font-weight: normal;
   color: var(--muted);
-  font-family: monospace;
+  font-family: var(--mono);
   margin: 2rem 0 1rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -145,11 +147,10 @@ h4 {
 p {
   color: var(--text-secondary);
   margin-bottom: 1rem;
-  text-align: justify;
 }
 
 em {
-  color: var(--muted);
+  color: inherit;
   font-style: italic;
 }
 
@@ -200,7 +201,7 @@ li::before {
   position: absolute;
   left: 0;
   color: var(--muted);
-  font-family: monospace;
+  font-family: var(--mono);
 }
 
 ol { counter-reset: item; }
@@ -218,7 +219,7 @@ hr {
 
 /* ── Jump links ── */
 .jump-links {
-  font-family: 'DM Mono', 'Courier New', monospace;
+  font-family: var(--mono);
   font-size: 0.85rem;
   margin-bottom: 2rem;
   display: flex;
@@ -238,7 +239,7 @@ hr {
 /* ── Contact line ── */
 .contact {
   margin-top: 1.5rem;
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 0.85rem;
   display: flex;
   flex-wrap: wrap;
@@ -255,7 +256,7 @@ hr {
 }
 
 .contact span {
-  color: var(--border);
+  color: var(--faint);
 }
 
 /* ── Teaching ── */
@@ -274,7 +275,7 @@ hr {
 .course-meta {
   font-size: 0.85rem;
   color: var(--muted);
-  font-family: monospace;
+  font-family: var(--mono);
   margin-bottom: 0.4rem;
 }
 
@@ -307,7 +308,7 @@ hr {
 }
 
 .contact-row {
-  font-family: 'DM Mono', 'Courier New', monospace;
+  font-family: var(--mono);
   font-size: 0.9rem;
   display: flex;
   gap: 1.5rem;
@@ -325,6 +326,12 @@ hr {
   color: var(--text-secondary);
 }
 
+/* ── Publication links ── */
+.pub-links {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
 /* ── Warning ── */
 .warning {
   color: #c4876a;
@@ -334,7 +341,7 @@ hr {
 /* ── Footer ── */
 footer {
   margin-top: 5rem;
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 0.75rem;
-  color: var(--border);
+  color: var(--faint);
 }
