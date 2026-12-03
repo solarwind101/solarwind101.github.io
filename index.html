@@ -5,28 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Suraj Sharma</title>
   <link rel="stylesheet" href="style.css">
+  <script src="twilight.js"></script>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-links">
-      <a href="index.html" class="active">about</a>
-      <span>/</span>
-      <a href="resources.html">resources</a>
-      <span>/</span>
-      <a href="teaching.html">teaching</a>
-      <span>/</span>
-      <a href="contact.html">contact</a>
-      <span>/</span>
-      <a href="whims.html">whims&nbsp;&amp;&nbsp;wonders</a>
-      <span>/</span>
-      <a href="beyond.html">beyond&nbsp;computers</a>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Suraj Sharma</a>
+    <nav aria-label="Site">
+      <div class="nav-links">
+        <a href="index.html" class="active" aria-current="page">about</a>
+        <span aria-hidden="true">/</span>
+        <a href="resources.html">resources</a>
+        <span aria-hidden="true">/</span>
+        <a href="teaching.html">teaching</a>
+        <span aria-hidden="true">/</span>
+        <a href="contact.html">contact</a>
+        <span aria-hidden="true">/</span>
+        <a href="whims.html">whims&nbsp;&amp;&nbsp;wonders</a>
+        <span aria-hidden="true">/</span>
+        <a href="beyond.html">beyond&nbsp;computers</a>
+      </div>
+    </nav>
+    <button class="menu-button" type="button" aria-label="Menu and reading settings" title="Menu and reading settings" aria-expanded="false" aria-controls="drawer" hidden>&#8942;</button>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu and reading settings" hidden>
+      <div class="drawer-head">
+        <span>menu</span>
+        <button class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="drawer-pages"></div>
     </div>
-    <div class="nav-right">
-      <button id="theme-toggle">[day]</button>
-      <span class="site-notice">not updated regularly · maintainer is forgetful :)</span>
-    </div>
-  </nav>
+    <div class="drawer-backdrop" hidden></div>
+  </header>
+
+  <div class="settings-switches top-switches">
+    <button id="theme-toggle" type="button">Switch to day mode</button>
+    <button id="font-toggle" type="button">Use OpenDyslexic font</button>
+  </div>
 
   <main>
     <h1>Suraj Sharma</h1>
@@ -56,7 +70,7 @@
     <ul>
       <li>
         <p class="citation">
-          <span class="self">S. Sharma</span>, A. Singh, and M. P. Jhanwar,
+          <a class="self" href="https://orcid.org/0009-0006-4841-4204" title="ORCID profile">S. Sharma</a>, A. Singh, and M. P. Jhanwar,
           "Deanonymization of TCP Clients via Off-Path Exploitation of NAT
           Mappings and ICMP Redirect,"
           in <em>Cryptology and Network Security (CANS 2026)</em>, Lecture Notes
@@ -70,7 +84,7 @@
       </li>
       <li>
         <p class="citation">
-          <span class="self">S. Sharma</span>, A. Singh, and M. P. Jhanwar,
+          <a class="self" href="https://orcid.org/0009-0006-4841-4204" title="ORCID profile">S. Sharma</a>, A. Singh, and M. P. Jhanwar,
           "Private IP Address Inference in NAT Networks via Off-Path TCP
           Control-Plane Attack,"
           <em>Cryptology ePrint Archive</em>, Paper 2026/149, 2026.
@@ -89,8 +103,10 @@
     </div>
   </main>
 
-  <footer>solarwind101.github.io</footer>
+  <footer>
+    <span>not updated regularly · maintainer is forgetful :)</span>
+    <span>&copy; 2026 Suraj Sharma. All rights reserved.</span>
+  </footer>
 
-  <script src="twilight.js"></script>
 </body>
 </html>

@@ -1,27 +1,78 @@
+/* ── Fonts (self-hosted, SIL Open Font License; see assets/fonts/OFL-*.txt) ── */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/atkinson-hyperlegible-latin-700-italic.woff2") format("woff2");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+/* Only downloaded when the dyslexia font toggle is on. */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("assets/fonts/opendyslexic-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("assets/fonts/opendyslexic-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("assets/fonts/opendyslexic-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("assets/fonts/opendyslexic-latin-700-italic.woff2") format("woff2");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+
 /* ── Themes ── */
 :root {
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --bg: hsl(232, 15%, 16%);
-  --surface: hsl(232, 15%, 21%);
-  --text: hsl(0, 0%, 93%);
-  --text-secondary: hsl(0, 0%, 84%);
-  --muted: hsl(232, 12%, 72%);
-  --faint: hsl(232, 8%, 58%);
-  --link: hsl(43, 95%, 64%);
+  --panel: hsl(232, 15%, 12%);   /* side panel, a shade darker than the page */
+  --text: hsl(0, 0%, 94%);
+  --text-secondary: hsl(0, 0%, 88%);
+  --muted: hsl(232, 12%, 75%);
+  --faint: hsl(232, 8%, 62%);
+  --link: hsl(43, 95%, 66%);
   --border: hsl(232, 12%, 32%);
-  --max: 680px;
+  --warning: hsl(18, 55%, 68%);
+  --measure: 36rem;   /* about 70 characters per line */
 }
 
 :root.light {
-  --bg: hsl(0, 0%, 99%);
-  --surface: hsl(0, 0%, 94%);
-  --text: hsl(232, 15%, 15%);
-  --text-secondary: hsl(232, 12%, 25%);
-  --muted: hsl(232, 8%, 38%);
-  --faint: hsl(232, 6%, 46%);
-  --link: hsl(32, 85%, 32%);
-  --border: hsl(232, 10%, 85%);
+  --bg: hsl(42, 45%, 94%);      /* warm paper, easier on the eyes than pure white */
+  --panel: hsl(40, 38%, 89%);
+  --text: hsl(232, 15%, 13%);
+  --text-secondary: hsl(232, 12%, 20%);
+  --muted: hsl(232, 8%, 34%);
+  --faint: hsl(232, 6%, 42%);
+  --link: hsl(32, 85%, 30%);
+  --border: hsl(40, 20%, 80%);
+  --warning: hsl(15, 60%, 36%);
+}
+
+/* Dyslexia-friendly font: everything switches, including the monospace bits. */
+:root.dyslexic {
+  --sans: "OpenDyslexic", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "OpenDyslexic", "Atkinson Hyperlegible", system-ui, sans-serif;
 }
 
 * {
@@ -32,121 +83,329 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 1.05rem;
-  line-height: 1.75;
-  padding: 3.5rem 1.5rem 5rem;
-  max-width: var(--max);
+  font-size: 1.125rem;          /* 18px */
+  line-height: 1.65;
+  padding: 3rem 1.5rem 5rem;
+  max-width: calc(var(--measure) + 3rem);
   margin: 0 auto;
 }
 
-/* ── Navigation ── */
-nav {
-  margin-bottom: 3.5rem;
+:root.dyslexic body {
+  font-size: 1.05rem;           /* OpenDyslexic runs wide */
+  line-height: 1.85;
+  word-spacing: 0.1em;
+}
+
+/* ── Header ──
+   Wide screens: page links in a line, ⋮ opens a side panel with the reading switches.
+   Phones: name on the left, ⋮ on the right; the side panel holds the page links too.
+   To add a page: copy one <a> line (and its "/" span) into every page's nav. */
+.site-header {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
+  margin-bottom: 3rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-name {
+  display: none;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header > nav {
+  flex: 1;
+  min-width: 0;
 }
 
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 0;
+  align-items: baseline;
+  row-gap: 0.35rem;
 }
 
 .nav-links a {
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--muted);
   text-decoration: none;
-  letter-spacing: 0.03em;
+  padding: 0.2rem 0;
+  white-space: nowrap;
 }
 
-.nav-links a:hover,
+.nav-links a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
 .nav-links a.active {
   color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
 .nav-links span {
   color: var(--faint);
   margin: 0 0.6rem;
   font-family: var(--mono);
+  font-size: 0.95rem;
 }
 
-.nav-right {
+.menu-button,
+.drawer-close {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.menu-button {
+  margin: -0.45rem -0.5rem 0 0;
+}
+
+.menu-button[hidden] {
+  display: none;
+}
+
+.menu-button:hover,
+.menu-button[aria-expanded="true"],
+.drawer-close:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Side panel, slides in from the right. */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: min(18rem, 85vw);
+  overflow-y: auto;
+  padding: 1rem 1.25rem 1.5rem;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.drawer.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.2s ease;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: rgb(0 0 0 / 0.3);
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--faint);
+}
+
+.drawer-close {
+  margin-right: -0.5rem;
+}
+
+/* Page links inside the panel: one per line. */
+.settings-switches + .drawer-pages:not(:empty) {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.drawer .nav-links {
+  flex-direction: column;
+  align-items: stretch;
+  row-gap: 0;
+}
+
+.drawer .nav-links span {
+  display: none;
+}
+
+.drawer .nav-links a {
+  font-size: 1rem;
+  padding: 0.55rem 0;
+}
+
+.drawer .nav-links a.active::before {
+  content: "→ ";
+}
+
+.settings-switches {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 0.25rem;
-  flex-shrink: 0;
+  gap: 0.5rem;
 }
 
-.site-notice {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  color: var(--faint);
-  text-align: right;
-}
-
-#theme-toggle {
+#theme-toggle,
+#font-toggle {
   background: none;
-  border: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
   cursor: pointer;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--muted);
-  padding: 0;
-  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
 }
 
-#theme-toggle:hover {
+#theme-toggle:hover,
+#font-toggle:hover {
   color: var(--text);
+  border-color: var(--muted);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+/* Home page: the switches sit in a row at the top of the page instead of in the panel. */
+.top-switches {
+  display: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -1.5rem 0 2rem;
+}
+
+.js .top-switches {
+  display: flex;
+}
+
+.top-switches #theme-toggle,
+.top-switches #font-toggle {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+}
+
+/* Wide screens: when the panel would be empty (home page), hide the ⋮ button. */
+@media (min-width: 601px) {
+  .site-header:not(:has(.drawer .settings-switches)) .menu-button {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer.open {
+    transition: none;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 1rem 2.5rem;
+  }
+  .site-header {
+    align-items: center;
+    margin-bottom: 1.75rem;
+    padding-bottom: 0.6rem;
+  }
+  /* With JavaScript the page links move into the side panel. */
+  .js .site-name {
+    display: block;
+    flex: 1;
+  }
+  /* The homepage already starts with the name as its heading. */
+  .site-header:has(a.active[href="index.html"]) .site-name {
+    visibility: hidden;
+  }
+  .menu-button {
+    margin: 0 -0.5rem 0 auto;
+  }
+  /* Without JavaScript the links stay here, one line you swipe sideways. */
+  .site-header > nav .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    column-gap: 1.1rem;
+    scrollbar-width: none;
+  }
+  .site-header > nav .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .site-header > nav .nav-links span {
+    display: none;
+  }
+  footer {
+    margin-top: 3rem;
+  }
+  .top-switches {
+    margin: -0.75rem 0 1.25rem;
+  }
+  h1 {
+    font-size: 1.45rem;
+    margin-bottom: 0.9rem;
+  }
 }
 
 /* ── Headings ── */
 h1 {
-  font-size: 1.35rem;
-  font-weight: normal;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
   margin-bottom: 1.25rem;
   color: var(--text);
 }
 
-h2 {
-  font-size: 0.78rem;
-  font-weight: normal;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 2.5rem 0 0.9rem;
+h2,
+h4 {
   font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  margin: 2.75rem 0 1rem;
 }
 
 h3 {
-  font-size: 1rem;
-  font-weight: bold;
+  font-size: 1.1rem;
+  font-weight: 700;
   margin-bottom: 0.25rem;
-}
-
-h4 {
-  font-size: 0.9rem;
-  font-weight: normal;
-  color: var(--muted);
-  font-family: var(--mono);
-  margin: 2rem 0 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 /* ── Text ── */
 p {
   color: var(--text-secondary);
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 em {
@@ -156,7 +415,7 @@ em {
 
 strong {
   color: var(--text);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 blockquote {
@@ -165,7 +424,6 @@ blockquote {
   margin: 1.5rem 0;
   color: var(--muted);
   font-style: italic;
-  line-height: 1.9;
 }
 
 blockquote p {
@@ -176,12 +434,14 @@ blockquote p {
 /* ── Links ── */
 a {
   color: var(--link);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--link);
 }
 
 /* ── Lists ── */
@@ -191,8 +451,8 @@ ol, ul {
 }
 
 li {
-  margin-bottom: 1.1rem;
-  padding-left: 1.4rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.6rem;
   position: relative;
   color: var(--text-secondary);
 }
@@ -206,7 +466,7 @@ li::before {
 
 ol { counter-reset: item; }
 ol li { counter-increment: item; }
-ol li::before { content: counter(item) "."; font-size: 0.85rem; top: 0.1rem; }
+ol li::before { content: counter(item) "."; font-size: 0.9rem; top: 0.15rem; }
 
 ul li::before { content: "-"; }
 
@@ -214,89 +474,111 @@ ul li::before { content: "-"; }
 hr {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 2rem 0;
+  margin: 2.25rem 0;
 }
 
-/* ── Jump links ── */
-.jump-links {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  margin-bottom: 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem;
-}
-
-.jump-links a {
-  color: var(--muted);
-}
-
-.jump-links a:hover {
-  color: var(--text);
-  text-decoration: none;
-}
-
-/* ── Contact line ── */
+/* ── Small link rows (jump links, contact line) ── */
+.jump-links,
 .contact {
-  margin-top: 1.5rem;
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem;
 }
 
+.jump-links {
+  margin-bottom: 2rem;
+}
+
+.contact {
+  margin-top: 1rem;
+}
+
+.jump-links a,
 .contact a {
   color: var(--muted);
+  text-decoration: none;
 }
 
+.jump-links a:hover,
 .contact a:hover {
   color: var(--text);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .contact span {
   color: var(--faint);
 }
 
-/* ── Teaching ── */
+.contact span:first-child {
+  color: var(--text-secondary);
+}
+
+/* ── Entries: one pattern for courses, projects, talks, anything listed ──
+   <div class="entry">
+     <div class="entry-title">Title</div>
+     <div class="entry-meta">When · who · where</div>
+     <p>One or two lines about it (optional).</p>
+     <div class="entry-links"><a href="...">Link</a></div>
+   </div>
+   (.course / .course-title / .course-meta / .course-links are the same thing.) */
+.entry,
 .course {
-  margin-bottom: 1.8rem;
-  padding-left: 1.4rem;
+  margin-bottom: 2rem;
+  padding-left: 1.2rem;
   border-left: 2px solid var(--border);
 }
 
+.entry-title,
 .course-title {
   color: var(--text);
-  font-size: 1rem;
+  font-weight: 700;
   margin-bottom: 0.15rem;
 }
 
+.entry-meta,
 .course-meta {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--muted);
   font-family: var(--mono);
   margin-bottom: 0.4rem;
 }
 
+.entry p {
+  margin: 0.3rem 0 0.4rem;
+}
+
+.entry-links,
 .course-links {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 0.3rem 1rem;
 }
 
 /* ── Publication citation ── */
 .citation {
-  font-size: 0.95rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--text-secondary);
+  margin-bottom: 0;
 }
 
-.citation .self {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* Own name in citations: a plain link, styled like every other link. */
+.citation span.self {
   color: var(--text);
+}
+
+.pub-links {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+
+.pub-links a {
+  margin-right: 0.6rem;
 }
 
 /* ── Contact page ── */
@@ -304,44 +586,54 @@ hr {
   margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.75rem;
 }
 
 .contact-row {
   font-family: var(--mono);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.5rem;
   align-items: baseline;
 }
 
 .contact-label {
   color: var(--muted);
-  min-width: 4rem;
+  min-width: 5rem;
   flex-shrink: 0;
 }
 
 .contact-row span:last-child,
 .contact-row a {
   color: var(--text-secondary);
-}
-
-/* ── Publication links ── */
-.pub-links {
-  font-family: var(--mono);
-  font-size: 0.82rem;
+  overflow-wrap: anywhere;
 }
 
 /* ── Warning ── */
 .warning {
-  color: #c4876a;
-  font-size: 0.88rem;
+  color: var(--warning);
+  font-size: 0.95rem;
 }
 
 /* ── Footer ── */
 footer {
   margin-top: 5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--faint);
+}
+
+footer span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+:root.drawer-open {
+  overflow: hidden;
 }
