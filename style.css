@@ -581,6 +581,15 @@ hr {
   margin-right: 0.6rem;
 }
 
+/* Springer's accepted-manuscript notice under a citation. */
+.am-notice {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
 /* ── Contact page ── */
 .contact-block {
   margin-top: 1.5rem;
