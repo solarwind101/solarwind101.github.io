@@ -77,21 +77,28 @@
           in Computer Science, Springer, 2026, pp. 358&ndash;382.
           <span class="pub-links">
             <a href="https://doi.org/10.1007/978-981-92-7776-6_15">[paper]</a>
-            <a href="assets/pdf/CANS2026_accepted_manuscript.pdf">[preprint]</a>
+            <a href="assets/pdf/CANS2026_accepted_manuscript.pdf" data-am-notice="am-cans2026">[accepted manuscript]</a>
             <a href="assets/pdf/CANS2026_slides.pdf">[slides]</a>
             <a href="https://uow-ic2.github.io/cans2026/">[conference]</a>
           </span>
         </p>
-        <p class="am-notice">
-          The [preprint] is an Accepted Manuscript version of the following work:
-          S. Sharma, A. Singh, and M. P. Jhanwar, "Deanonymization of TCP Clients
-          via Off-Path Exploitation of NAT Mappings and ICMP Redirect," 2026,
-          Springer. The final authenticated version is available online at:
-          <a href="https://doi.org/10.1007/978-981-92-7776-6_15">https://doi.org/10.1007/978-981-92-7776-6_15</a>.
-          Use of this Accepted Manuscript version is subject to the publisher's
-          Accepted Manuscript terms of use
-          <a href="https://www.springernature.com/gp/open-research/policies/accepted-manuscript-terms">https://www.springernature.com/gp/open-research/policies/accepted-manuscript-terms</a>.
-        </p>
+        <dialog class="am-dialog" id="am-cans2026" aria-labelledby="am-cans2026-title">
+          <h3 id="am-cans2026-title">Accepted Manuscript</h3>
+          <p>
+            This is an Accepted Manuscript version of the following work:
+            S. Sharma, A. Singh, and M. P. Jhanwar, "Deanonymization of TCP Clients
+            via Off-Path Exploitation of NAT Mappings and ICMP Redirect," 2026,
+            Springer. The final authenticated version is available online at:
+            <a href="https://doi.org/10.1007/978-981-92-7776-6_15">https://doi.org/10.1007/978-981-92-7776-6_15</a>.
+            Use of this Accepted Manuscript version is subject to the publisher's
+            Accepted Manuscript terms of use
+            <a href="https://www.springernature.com/gp/open-research/policies/accepted-manuscript-terms">https://www.springernature.com/gp/open-research/policies/accepted-manuscript-terms</a>.
+          </p>
+          <div class="am-actions">
+            <a class="am-open" href="assets/pdf/CANS2026_accepted_manuscript.pdf">Open PDF</a>
+            <button type="button" class="am-close">Close</button>
+          </div>
+        </dialog>
       </li>
       <li>
         <p class="citation">
@@ -119,5 +126,18 @@
     <span>&copy; 2026 Suraj Sharma. All rights reserved.</span>
   </footer>
 
+  <script>
+    /* [accepted manuscript] links show the publisher's notice first; without JS they open the PDF. */
+    document.querySelectorAll('a[data-am-notice]').forEach(function (link) {
+      var box = document.getElementById(link.getAttribute('data-am-notice'));
+      if (!box || typeof box.showModal !== 'function') return;
+      link.addEventListener('click', function (e) { e.preventDefault(); box.showModal(); });
+      box.querySelector('.am-close').addEventListener('click', function () { box.close(); });
+      box.addEventListener('click', function (e) {
+        var r = box.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close();
+      });
+    });
+  </script>
 </body>
 </html>
