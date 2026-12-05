@@ -40,6 +40,27 @@
   src: url("assets/fonts/opendyslexic-latin-700-italic.woff2") format("woff2");
   font-weight: 700; font-style: italic; font-display: swap;
 }
+/* Comic Sans where the device has it; Comic Neue (OFL) everywhere else. Only downloaded when picked. */
+@font-face {
+  font-family: "Comic Neue";
+  src: url("assets/fonts/comic-neue-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Comic Neue";
+  src: url("assets/fonts/comic-neue-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Comic Neue";
+  src: url("assets/fonts/comic-neue-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Comic Neue";
+  src: url("assets/fonts/comic-neue-latin-700-italic.woff2") format("woff2");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
 
 /* ── Themes ── */
 :root {
@@ -73,6 +94,12 @@
 :root.dyslexic {
   --sans: "OpenDyslexic", "Atkinson Hyperlegible", system-ui, sans-serif;
   --mono: "OpenDyslexic", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+/* For my dyslexic friend, who swears by Comic Sans. */
+:root.comic {
+  --sans: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+  --mono: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
 }
 
 * {
