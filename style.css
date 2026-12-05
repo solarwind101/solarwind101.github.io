@@ -610,6 +610,12 @@ hr {
   overflow-wrap: anywhere;
 }
 
+.am-dialog p.am-quip {
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
 .am-actions {
   display: flex;
   justify-content: flex-end;
