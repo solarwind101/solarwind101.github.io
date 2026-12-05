@@ -13,7 +13,16 @@
 
   root.classList.add('js');
   if (load('theme') === 'light') root.classList.add('light');
-  if (load('font') === 'dyslexic') root.classList.add('dyslexic');
+  // Reading font cycles: default -> OpenDyslexic -> Comic Sans -> default.
+  var fonts = ['default', 'dyslexic', 'comic'];
+  var fontNames = { 'default': 'default font', dyslexic: 'OpenDyslexic font', comic: 'Comic Sans font' };
+  var font = load('font');
+  if (fonts.indexOf(font) < 0) font = 'default';
+  function applyFont() {
+    root.classList.toggle('dyslexic', font === 'dyslexic');
+    root.classList.toggle('comic', font === 'comic');
+  }
+  applyFont();
 
   function wire() {
     var themeKnob = document.getElementById('theme-toggle');
@@ -21,9 +30,8 @@
 
     function reflect() {
       var light = root.classList.contains('light');
-      var dyslexic = root.classList.contains('dyslexic');
       if (themeKnob) themeKnob.textContent = light ? 'Switch to night mode' : 'Switch to day mode';
-      if (fontKnob) fontKnob.textContent = dyslexic ? 'Use default font' : 'Use OpenDyslexic font';
+      if (fontKnob) fontKnob.textContent = 'Use ' + fontNames[fonts[(fonts.indexOf(font) + 1) % fonts.length]];
     }
 
     if (themeKnob) themeKnob.addEventListener('click', function () {
@@ -33,8 +41,9 @@
     });
 
     if (fontKnob) fontKnob.addEventListener('click', function () {
-      root.classList.toggle('dyslexic');
-      save('font', root.classList.contains('dyslexic') ? 'dyslexic' : 'default');
+      font = fonts[(fonts.indexOf(font) + 1) % fonts.length];
+      applyFont();
+      save('font', font);
       reflect();
     });
 
