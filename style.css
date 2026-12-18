@@ -458,6 +458,15 @@ blockquote p {
   margin-bottom: 0;
 }
 
+blockquote.feedback {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+blockquote.feedback p + p {
+  margin-top: 0.3rem;
+}
+
 /* ── Links ── */
 a {
   color: var(--link);
