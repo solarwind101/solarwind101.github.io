@@ -12,7 +12,13 @@
   }
 
   root.classList.add('js');
-  if (load('theme') === 'light') root.classList.add('light');
+  // A saved choice wins; otherwise follow the visitor's device setting.
+  var theme = load('theme');
+  if (theme !== 'light' && theme !== 'dark') {
+    try { theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+    catch (e) { theme = 'dark'; }
+  }
+  if (theme === 'light') root.classList.add('light');
   // Reading font cycles: default -> OpenDyslexic -> Comic Sans -> default.
   var fonts = ['default', 'dyslexic', 'comic'];
   var fontNames = { 'default': 'default font', dyslexic: 'OpenDyslexic font', comic: 'Comic Sans font' };
