@@ -593,6 +593,15 @@ hr {
   gap: 0.3rem 1rem;
 }
 
+.pub-heading {
+  color: var(--text-secondary);
+  margin: 2rem 0 0.75rem;
+}
+
+h2 + .pub-heading {
+  margin-top: 0.5rem;
+}
+
 /* ── Publication citation ── */
 .citation {
   font-size: 1rem;
